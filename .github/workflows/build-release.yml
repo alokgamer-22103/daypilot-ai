@@ -51,6 +51,24 @@ jobs:
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           rm -f test/widget_test.dart
           mkdir -p assets/lottie
+          node -e '
+            const fs = require("fs");
+            if (fs.existsSync("android/app/build.gradle.kts")) {
+              let s = fs.readFileSync("android/app/build.gradle.kts", "utf8");
+              if (!s.includes("isCoreLibraryDesugaringEnabled")) {
+                s = s.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true");
+                s += "\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n}\n";
+                fs.writeFileSync("android/app/build.gradle.kts", s);
+              }
+            } else if (fs.existsSync("android/app/build.gradle")) {
+              let s = fs.readFileSync("android/app/build.gradle", "utf8");
+              if (!s.includes("coreLibraryDesugaringEnabled")) {
+                s = s.replace("compileOptions {", "compileOptions {\n        coreLibraryDesugaringEnabled true");
+                s += "\ndependencies {\n    coreLibraryDesugaring \"com.android.tools:desugar_jdk_libs:2.1.4\"\n}\n";
+                fs.writeFileSync("android/app/build.gradle", s);
+              }
+            }
+          '
       - run: flutter pub get
       - run: flutter test
       - name: Build Release APK
