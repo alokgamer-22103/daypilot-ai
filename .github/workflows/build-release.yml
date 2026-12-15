@@ -49,6 +49,7 @@ jobs:
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
           flutter create --platforms=android --project-name daypilot_ai --org ai.daypilot .
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          rm -f test/widget_test.dart
           mkdir -p assets/lottie
       - run: flutter pub get
       - run: flutter test
