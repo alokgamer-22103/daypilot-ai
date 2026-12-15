@@ -101,17 +101,17 @@ export const onboardingCompleteSchema = z.object({
     .object({
       classOrGrade: z.string().trim().min(1).max(80),
       board: z.string().trim().min(1).max(80),
-      customBoard: z.string().max(80).optional(),
-      stateName: z.string().max(80).optional(),
-      institutionName: z.string().max(150).optional(),
-      examYear: z.number().int().min(2024).max(2040).optional(),
-      targetPercentage: z.number().min(0).max(100).optional(),
-      preparationLevel: z.string().max(50).optional(),
-      dailyStudyHours: z.number().min(0.5).max(18).optional(),
-      schoolTimings: z.string().max(100).optional(),
-      coachingTimings: z.string().max(100).optional(),
-      preferredStudyMethod: z.string().max(100).optional(),
-      syllabusNotes: z.string().max(2000).optional(),
+      customBoard: z.string().max(80).nullish(),
+      stateName: z.string().max(80).nullish(),
+      institutionName: z.string().max(150).nullish(),
+      examYear: z.number().int().min(2024).max(2040).nullish(),
+      targetPercentage: z.number().min(0).max(100).nullish(),
+      preparationLevel: z.string().max(50).nullish(),
+      dailyStudyHours: z.number().min(0.5).max(18).nullish(),
+      schoolTimings: z.string().max(100).nullish(),
+      coachingTimings: z.string().max(100).nullish(),
+      preferredStudyMethod: z.string().max(100).nullish(),
+      syllabusNotes: z.string().max(2000).nullish(),
       subjects: z
         .array(
           z.object({
