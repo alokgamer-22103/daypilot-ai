@@ -8,6 +8,7 @@ import '../../core/network/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/animated_particles.dart';
 import '../../core/widgets/glass_card.dart';
+import '../../core/widgets/time_picker_field.dart';
 import '../auth/auth_provider.dart';
 
 class MorningCheckinScreen extends ConsumerStatefulWidget {
@@ -120,45 +121,18 @@ class _MorningCheckinScreenState extends ConsumerState<MorningCheckinScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: DropdownButtonFormField<String>(
+                          child: TimePickerField(
+                            label: 'Woke up at (24h)',
                             value: _wakeUp,
-                            decoration:
-                                const InputDecoration(labelText: 'Woke up at'),
-                            items: [
-                              '05:30',
-                              '06:00',
-                              '06:30',
-                              '07:00',
-                              '07:30',
-                              '08:00',
-                              '09:00'
-                            ]
-                                .map((t) =>
-                                    DropdownMenuItem(value: t, child: Text(t)))
-                                .toList(),
-                            onChanged: (v) =>
-                                setState(() => _wakeUp = v ?? '07:00'),
+                            onChanged: (v) => setState(() => _wakeUp = v),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: DropdownButtonFormField<String>(
+                          child: TimePickerField(
+                            label: 'Slept last night (24h)',
                             value: _lastSleep,
-                            decoration: const InputDecoration(
-                                labelText: 'Slept last night'),
-                            items: [
-                              '22:00',
-                              '22:30',
-                              '23:00',
-                              '23:30',
-                              '00:00',
-                              '01:00'
-                            ]
-                                .map((t) =>
-                                    DropdownMenuItem(value: t, child: Text(t)))
-                                .toList(),
-                            onChanged: (v) =>
-                                setState(() => _lastSleep = v ?? '23:00'),
+                            onChanged: (v) => setState(() => _lastSleep = v),
                           ),
                         ),
                       ],

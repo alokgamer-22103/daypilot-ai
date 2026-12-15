@@ -5,6 +5,7 @@ import '../../core/network/api_client.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/animated_particles.dart';
 import '../../core/widgets/glass_card.dart';
+import '../../core/widgets/time_picker_field.dart';
 
 class NightCheckinScreen extends ConsumerStatefulWidget {
   const NightCheckinScreen({super.key});
@@ -120,26 +121,10 @@ class _NightCheckinScreenState extends ConsumerState<NightCheckinScreen> {
                                 setState(() => _rating = s.first),
                           ),
                           const SizedBox(height: 16),
-                          DropdownButtonFormField<String>(
+                          TimePickerField(
+                            label: 'Going to sleep at (24h, supports after midnight)',
                             value: _bedtime,
-                            decoration: const InputDecoration(
-                                labelText: 'Going to sleep at (supports after midnight)'),
-                            items: [
-                              '21:30',
-                              '22:00',
-                              '22:30',
-                              '23:00',
-                              '23:30',
-                              '00:00',
-                              '00:30',
-                              '01:00',
-                              '01:30'
-                            ]
-                                .map((t) =>
-                                    DropdownMenuItem(value: t, child: Text(t)))
-                                .toList(),
-                            onChanged: (v) =>
-                                setState(() => _bedtime = v ?? '23:00'),
+                            onChanged: (v) => setState(() => _bedtime = v),
                           ),
                           const SizedBox(height: 12),
                           TextField(
