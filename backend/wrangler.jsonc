@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "daypilot-ai-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daily-ai-planner-db",
+      "database_id": "2b964186-7399-45b9-90ab-e13c90b6108d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "daily-ai-planner-photos"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 * * * *",
+      "0 2 * * *"
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "ALLOWED_ORIGINS": "http://localhost:8080,http://localhost:3000,app://daypilot.ai"
+  }
+}

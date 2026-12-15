@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars for local wrangler dev (never commit .dev.vars)
+# Generate random 32+ byte secrets using: openssl rand -hex 32
+SESSION_SIGNING_SECRET=dev-only-replace-with-32-byte-random-hex-secret
+ENCRYPTION_MASTER_KEY=dev-only-replace-with-32-byte-base64-key-material
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+FCM_SERVER_KEY=optional-fcm-server-key
+ALLOWED_ORIGINS=http://localhost:8080,http://localhost:3000,app://daypilot.ai
